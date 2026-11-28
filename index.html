@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Zoe Dawson Portfolio</title>
+
+  <script>
+    if (window.location.hash === "#projects") {
+      document.documentElement.classList.add(
+        "skip-welcome",
+        "direct-project-entry"
+      );
+
+      // Stop the browser's automatic jump to the #projects element
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="https://use.typekit.net/rod1jrg.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23FF4B0B'%3E✳%3C/text%3E%3C/svg%3E">
+
+  <script src="js/home.js" defer></script>
+</head>
+
+<body>
+
+  
+
+  <div class="page-loader" id="page-loader">
+    <div class="page-loader__content">
+      <span class="page-loader__name">WELCOME.</span>
+      <span class="page-loader__line"></span>
+      <span class="page-loader__text">LOADING EXPERIENCE</span>
+    </div>
+  </div>
+
+  <main class="home">
+
+    <section class="home__star-scroll-journey">
+
+      <div class="home__star-portal">
+
+        <div class="home__full-screen-artwork">
+
+          <!-- FLOWING BACKGROUND -->
+
+          <div class="home__flow">
+
+            <div class="home__flow-03"><img src="assets/images/flow-03.png" alt=""></div>
+            <div class="home__flow-01"><img src="assets/images/flow-01.png" alt=""></div>
+            <div class="home__flow-02"><img src="assets/images/flow-02.png" alt=""></div>
+            <div class="home__flow-04"><img src="assets/images/flow-04.png" alt=""></div>
+            <div class="home__flow-07"><img src="assets/images/flow-07.png" alt=""></div>
+            <div class="home__flow-05"><img src="assets/images/flow-05.png" alt=""></div>
+            <div class="home__flow-06"><img src="assets/images/flow-06.png" alt=""></div>
+            <div class="home__flow-08"><img src="assets/images/flow-08.png" alt=""></div>
+
+          </div>
+
+          <!-- PROJECTS -->
+
+          <div class="home__projects" id="projects">
+
+            <div class="home__projects-content">
+
+              <div class="projects-carousel" aria-label="Selected design projects">
+
+                <div class="projects-carousel__track">
+
+                  <!-- FIRST SET -->
+
+                  <!-- FIRST SET -->
+
+                  <div class="projects-carousel__group">
+
+                    <a href="netfix.html" class="project-card">
+                      <img src="assets/images/title-netfix.png" alt="Netfix">
+                      <span>01 — Branded Utility</span>
+                    </a>
+
+                    <a href="lumo.html" class="project-card">
+                      <img src="assets/images/title-dtyl.png" alt="Lumo">
+                      <span>02 — Campaign</span>
+                    </a>
+
+                    <a href="orangeguy.html" class="project-card">
+                      <img src="assets/images/title-uom.png" alt="unignorable orange man">
+                      <span>03 — Campaign</span>
+                    </a>
+
+                    <a href="cura.html" class="project-card">
+                      <img src="assets/images/title-cura.png" alt="Cura">
+                      <span>04 — UX / UI</span>
+                    </a>
+
+                    <a href="powerade.html" class="project-card">
+                      <img src="assets/images/title-SPU.png" alt="Powerade">
+                      <span>05 — Campaign</span>
+                    </a>
+
+                  </div>
+
+                  <!-- DUPLICATE SET FOR LOOP -->
+
+                  <div class="projects-carousel__group" aria-hidden="true">
+
+                    <a href="netfix.html" class="project-card" tabindex="-1">
+                      <img src="assets/images/title-netfix.png" alt="netfix">
+                      <span>01 — Branded Utility</span>
+                    </a>
+
+                    <a href="lumo.html" class="project-card" tabindex="-1">
+                      <img src="assets/images/title-dtyl.png" alt="">
+                      <span>02 — Campaign</span>
+                    </a>
+
+                    <a href="orangeguy.html" class="project-card" tabindex="-1">
+                      <img src="assets/images/title-uom.png" alt="unignorable orange man">
+                      <span>03 — Campaign</span>
+                    </a>
+
+                    <a href="cura.html" class="project-card" tabindex="-1">
+                      <img src="assets/images/title-cura.png" alt="Cura">
+                      <span>04 — UX / UI</span>
+                    </a>
+
+                    <a href="powerade.html" class="project-card" tabindex="-1">
+                      <img src="assets/images/title-SPU.png" alt="">
+                      <span>05 — Campaign</span>
+                    </a>
+
+
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- PROJECTS HEADING + DESKTOP NAV -->
+
+              <div class="projects-intro">
+
+                <h1>PROJECTS<span>.</span></h1>
+
+                <nav class="projects-nav projects-nav--desktop" aria-label="Main navigation">
+                  <a href="about.html">ABOUT ME <span>↗</span></a>
+                  <a href="mailto:zoe_dawson@hotmail.co.nz">CONTACT <span>↗</span></a>
+                  <a href="https://www.linkedin.com/in/zoe-dawson01/" target="_blank" rel="noopener noreferrer">
+                    LINKEDIN <span>↗</span>
+                  </a>
+                </nav>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ORANGE HOMEPAGE ARTWORK -->
+
+          <div class="home__orange">
+
+            <div class="home__name">
+              <span class="home__name-first">Zoe</span>
+              <span class="home__name-last">DAWSON</span>
+            </div>
+
+            <div class="home__intro">
+              <h2>Multidisciplinary Designer</h2>
+              <p>
+                Part designer, part idea enthusiast, full-time curious human.
+                I love exploring different creative directions and turning good
+                ideas into even better things.
+              </p>
+            </div>
+
+            <div class="home__static-home">
+              <img src="assets/images/static-home.png" alt="">
+
+              <div class="home__blue-star">
+                <img src="assets/images/star.png" alt="">
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE MENU BUTTON: OUTSIDE THE SCROLLING HOMEPAGE -->
+
+  <button class="projects-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation"
+    type="button">
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- MOBILE NAVIGATION OVERLAY -->
+
+  <nav class="projects-nav--mobile" id="mobile-navigation" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <a href="about.html">ABOUT ME <span>↗</span></a>
+    <a href="mailto:zoe_dawson@hotmail.co.nz">CONTACT <span>↗</span></a>
+    <a href="https://www.linkedin.com/in/zoe-dawson01/" target="_blank" rel="noopener noreferrer">
+      LINKEDIN <span>↗</span>
+    </a>
+  </nav>
+
+</body>
+
+</html>
