@@ -16,7 +16,7 @@ html.direct-entry-ready body {
 }
 
 /* =========================================
-   HOME PAGE — MAIN SETTINGS
+   HOME PAGE â€” MAIN SETTINGS
 ========================================= */
 
 .home {
@@ -439,10 +439,6 @@ html.direct-entry-ready body {
   height: 70%;
 
   overflow: hidden;
-  pointer-events: none;
-}
-
-.home.projects-active .projects-carousel {
   pointer-events: auto;
 }
 
@@ -491,10 +487,9 @@ html.direct-entry-ready body {
 
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
 
-  transition:
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.9s ease,
-    filter 0.9s ease;
+transition:
+  transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+  box-shadow 0.3s ease;
 }
 
 .project-card:nth-child(2) {
@@ -523,28 +518,38 @@ html.direct-entry-ready body {
   height: 100%;
 
   object-fit: cover;
+
   filter: grayscale(100%) brightness(0.65);
 
   transition:
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 0.7s ease;
+    filter 0.3s ease;
 }
-
 
 /* =========================================
    PROJECT CARD HOVER
 ========================================= */
 
-.project-card:hover {
-  transform: translateY(0) scale(1.4) rotate(0deg);
-  z-index: 30;
+@media (hover: hover) and (pointer: fine) {
 
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
-}
+  .projects-carousel .project-card:hover {
+    transform: translateY(0) scale(1.12) rotate(0deg) !important;
+    z-index: 30;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  }
 
-.project-card:hover img {
-  filter: grayscale(0%) brightness(1);
-  transform: scale(1.045);
+  .projects-carousel .project-card:hover img {
+    filter: grayscale(0%) brightness(1);
+  }
+
+  .projects-carousel .project-card:hover span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .projects-carousel .project-card:hover::after {
+    opacity: 1;
+  }
+
 }
 
 .project-card span {
@@ -633,111 +638,6 @@ html.direct-entry-ready body {
   color: #FFFFFF;
 }
 
-/* HEADING */
-
-.projects-intro h1 {
-  margin: 0;
-
-  font-family: "Jack", sans-serif;
-  font-size: clamp(46px, 7.2vw, 114px);
-  line-height: 0.82;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-}
-
-.projects-intro h1 span {
-  color: #F94E08;
-}
-
-/* NAVIGATION */
-
-.projects-nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.5rem, 3vw, 3.5rem);
-}
-
-/* =========================================
-   NAVIGATION HOVER
-========================================= */
-
-.projects-nav a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-
-  font-size: clamp(14px, 1.1vw, 18px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-
-  color: #FFFFFF;
-  text-decoration: none;
-
-  transition: color 0.3s ease;
-}
-
-/* ORANGE UNDERLINE */
-
-.projects-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-
-  width: 100%;
-  height: 1px;
-
-  background: #F94E08;
-
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
-}
-
-/* ARROW */
-
-.projects-nav a span {
-  display: inline-block;
-  transition: transform 0.3s ease;
-}
-
-/* HOVER */
-
-.projects-nav a:hover {
-  color: #F94E08;
-}
-
-.projects-nav a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.projects-nav a:hover span {
-  transform: translate(2px, -2px);
-}
-
-
-
-
-/* =========================================
-   PROJECTS HEADING + DESKTOP NAVIGATION
-========================================= */
-
-.projects-intro {
-  position: absolute;
-  left: 1%;
-  bottom: 6%;
-  z-index: 5;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 98%;
-
-  color: #FFFFFF;
-}
-
 .projects-intro h1 {
   margin: 0;
   font-family: "Jack", sans-serif;
@@ -793,23 +693,25 @@ html.direct-entry-ready body {
   transition: transform 0.3s ease;
 }
 
-.projects-nav--desktop a:hover {
-  color: #F94E08;
-}
+@media (hover: hover) and (pointer: fine) {
+  .projects-nav--desktop a:hover,
+  .projects-nav--mobile a:hover {
+    color: #F94E08;
+  }
 
-.projects-nav--desktop a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+  .projects-nav--desktop a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 
-.projects-nav--desktop a:hover span,
-.projects-nav--mobile a:hover span {
-  transform: translate(2px, -2px);
+  .projects-nav--desktop a:hover span,
+  .projects-nav--mobile a:hover span {
+    transform: translate(2px, -2px);
+  }
 }
-
 
 /* =========================================
-   MOBILE MENU — BASE
+   MOBILE MENU â€” BASE
 ========================================= */
 
 /* Hidden on desktop */
@@ -972,22 +874,6 @@ html.direct-entry-ready body {
 
 
 
-/* =========================================
-   TABLET
-========================================= */
-@media (max-width: 768px) {
-  .projects-intro {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
-  }
-
-  .projects-nav {
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
-}
-
 @media (min-width: 701px) and (max-width: 768px) {
 
   .home__star-scroll-journey {
@@ -1013,14 +899,6 @@ html.direct-entry-ready body {
     transform: translateY(0) scale(1.15) rotate(0deg);
   }
 
-  .projects-intro {
-    left: 3%;
-    bottom: 8%;
-  }
-
-  .projects-intro h1 {
-    font-size: clamp(46px, 10.5vw, 76px);
-  }
 }
 
 
@@ -1378,23 +1256,24 @@ html.direct-entry-ready body {
 
   /* Project card labels */
 
-  .project-card span {
-    position: absolute;
+.project-card span {
+  position: absolute;
 
-    left: 16px;
-    bottom: 14px;
+  left: 16px;
+  top: 14px;
+  bottom: auto;
 
-    z-index: 2;
+  z-index: 2;
 
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 
-    color: #FFFFFF;
+  color: #FFFFFF;
 
-    opacity: 1;
-    transform: none;
-  }
+  opacity: 1;
+  transform: none;
+}
 
   .project-card::after {
     opacity: 1;
@@ -1429,7 +1308,7 @@ html.direct-entry-ready body {
 
 
 /* =========================================
-   HOMEPAGE TEXT — ENTRANCE ANIMATIONS
+   HOMEPAGE TEXT â€” ENTRANCE ANIMATIONS
 ========================================= */
 
 .home__name,
@@ -1471,7 +1350,7 @@ html.direct-entry-ready body {
 
 
 /* =========================================
-   ACCESSIBILITY — REDUCED MOTION
+   ACCESSIBILITY â€” REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1653,4 +1532,67 @@ html.direct-project-entry .home__projects {
 html.direct-project-entry .home__projects-content {
   opacity: 1 !important;
   visibility: visible !important;
+}
+
+/* =========================================
+   SMALL PHONE — HOME TEXT FIT
+========================================= */
+
+@media screen and (max-width: 400px) {
+
+  .home__name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .home__name-first {
+    font-size: clamp(3rem, 14vw, 4rem);
+    line-height: 0.8;
+  }
+
+  .home__name-last {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    line-height: 0.85;
+    margin-top: 0.15rem;
+  }
+
+  .home__intro {
+    width: 82%;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+
+  .home__intro h2 {
+    font-size: clamp(0.85rem, 3.8vw, 1.1rem);
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+  }
+
+  .home__intro p {
+    font-size: clamp(0.7rem, 3vw, 0.85rem);
+    line-height: 1.35;
+  }
+
+}
+
+@media screen and (max-width: 400px) {
+
+  .home__name-first {
+    font-size: 11vw !important;
+  }
+
+  .home__name-last {
+    font-size: 8vw !important;
+  }
+
+  .home__intro h2 {
+    font-size: 4vw !important;
+  }
+
+  .home__intro p {
+    font-size: 3vw !important;
+  }
+
 }

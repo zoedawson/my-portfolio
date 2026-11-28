@@ -311,59 +311,55 @@ if (directProjectEntry) {
 
 
   // =====================================
-  // MOBILE — SWIPE / SCROLL UP TO RETURN
-  // =====================================
+// MOBILE — SWIPE / SCROLL UP TO RETURN
+// =====================================
 
-  let touchStartY = 0;
-  let startedAtTop = false;
+let touchStartY = 0;
 
-  function returnHome() {
-    window.scrollTo({
-      top: getJourneyStart(),
-      behavior: reducedMotion ? "auto" : "smooth"
-    });
+function returnHome() {
+  window.scrollTo({
+    top: getJourneyStart(),
+    behavior: reducedMotion ? "auto" : "smooth"
+  });
+}
+
+// Real touch devices
+projects.addEventListener("touchstart", (event) => {
+  if (!home.classList.contains("projects-active")) return;
+
+  touchStartY = event.touches[0].clientY;
+
+}, { passive: true });
+
+
+projects.addEventListener("touchend", (event) => {
+  if (!home.classList.contains("projects-active")) return;
+
+  const movement =
+    event.changedTouches[0].clientY - touchStartY;
+
+  // Swipe down while the project list is at the top
+  if (
+    movement > 65 &&
+    projects.scrollTop <= 4
+  ) {
+    returnHome();
   }
 
-
-  // Real touch devices
-  projects.addEventListener("touchstart", (event) => {
-    if (!home.classList.contains("projects-active")) return;
-
-    touchStartY = event.touches[0].clientY;
-    startedAtTop = projects.scrollTop <= 2;
-
-  }, { passive: true });
+}, { passive: true });
 
 
-  projects.addEventListener("touchend", (event) => {
-    if (!home.classList.contains("projects-active")) return;
+// Mouse wheel — useful for Chrome device emulation
+projects.addEventListener("wheel", (event) => {
+  if (!isMobile.matches) return;
+  if (!home.classList.contains("projects-active")) return;
 
-    const movement =
-      event.changedTouches[0].clientY - touchStartY;
+  if (event.deltaY < 0 && projects.scrollTop <= 4) {
+    event.preventDefault();
+    returnHome();
+  }
 
-    if (
-      startedAtTop &&
-      projects.scrollTop <= 2 &&
-      movement > 80
-    ) {
-      returnHome();
-    }
-
-  }, { passive: true });
-
-
-  // Mouse wheel — useful for Chrome device emulation
-  projects.addEventListener("wheel", (event) => {
-    if (!isMobile.matches) return;
-    if (!home.classList.contains("projects-active")) return;
-
-    if (event.deltaY < 0 && projects.scrollTop <= 2) {
-      event.preventDefault();
-      returnHome();
-    }
-
-  }, { passive: false });
-
+}, { passive: false });
 
   // =====================================
   // CAROUSEL CENTRE FOCUS
